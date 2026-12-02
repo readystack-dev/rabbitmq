@@ -11,14 +11,14 @@ RUN rm -rf .git
 # build-deb vendor: the offline build base lacks make/gcc/xz (unlike rust:bookworm which bakes
 # its toolchain in); vendor the BUILD toolchain as debs so the --network=none `make` stage can
 # dpkg-install them (no apt online). Downloaded on the SAME pinned base used for the offline build.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS builddebvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS builddebvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends install \
       build-essential make git ca-certificates zip unzip p7zip-full xz-utils rsync xsltproc python3 perl libssl-dev libncurses-dev zlib1g-dev && \
     mkdir -p /build-debs && (cp /var/cache/apt/archives/*.deb /build-debs/ 2>/dev/null || true) && echo "vendored $(ls -1 /build-debs/*.deb 2>/dev/null | wc -l) build-debs"
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \
@@ -53,7 +53,7 @@ RUN set -eu; mkdir -p /chisel/debs /rootfs/var/lib/dpkg; : > /tmp/status; : > /c
     echo "chiselled rootfs: $(wc -l < /chisel/packages.tsv) packages, $(du -sh /rootfs | cut -f1)"
 # Erlang/OTP + Elixir SOURCE tarballs, sha256-pinned in the strategy: the offline stage compiles both on
 # the pinned build base (no official Erlang/Elixir image is built on it).
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS otpsrcvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS otpsrcvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /otp-src && \

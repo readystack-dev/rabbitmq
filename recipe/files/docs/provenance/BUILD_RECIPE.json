@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "rabbitmq",
-  "image": "readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r2",
+  "image": "readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-erlang",
   "source": {
     "repo": "https://github.com/rabbitmq/rabbitmq-server",
@@ -64,8 +64,8 @@
     },
     "vendor_build": null,
     "_offline_vendor_note": "HERMETIC/OFFLINE VENDOR GAP (highest risk): erlang.mk fetches deps via git during `make`. The ONLINE `make source-dist` must populate deps/ with EVERY dep (and bundle them into the source-dist tarball) so the OFFLINE `make package-generic-unix` recompiles with --network=none. erlang.mk will NOT refetch a dep that is already present in deps/, but the kit MUST ship the populated deps/ tree (not just the tarball) and may need IGNORE_DEPS / DEPS_DIR set so no git is attempted offline. This is the source-rebuild-erlang analog of the etcd per-module `go mod vendor` gap -- prove the --network=none build before certifying.",
-    "source_date_epoch": 1795161207,
-    "source_date_epoch_provenance": "the time release 4.4.1-CE-ubuntu24.04-r2 was cut (2026-11-20T07:53:27Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit aa914c53d2f4, dated 2026-11-16T19:00:05Z (source.commit_epoch).",
+    "source_date_epoch": 1796194274,
+    "source_date_epoch_provenance": "the time release 4.4.1-CE-ubuntu24.04-r3 was cut (2026-12-02T06:51:14Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit aa914c53d2f4, dated 2026-11-16T19:00:05Z (source.commit_epoch).",
     "commit": "aa914c53d2f40f4be3d3a8738d0d5018ea1537e4",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1794855605
