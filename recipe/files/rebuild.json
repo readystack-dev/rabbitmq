@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796194274,
-    "tree_hash": "sha256:a61d14e3534c69786d06f7db5c216081f476d47ef4d02bb5180589d6b62f46c3"
+    "source_date_epoch": 1796332971,
+    "tree_hash": "sha256:f3476673ab287a18c96d45205b9c330655cad1146c2eda405fa726e5071599c2"
   },
   "probe": {
     "http_path": "/metrics",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:4c1e2178a16f8819c755caf302a4cb43fd1b15cb774f16660483e49a978f572c",
-    "image_manifest_digest": "sha256:cdd802ee9c0037baab80e507fb25ce2c4d2e6812ffbb0552feeb669338b4b855",
-    "name": "docker.io/readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:191f511568592c926ac66befcc9c69677248d78fabd991125737399c2dcbc298",
+    "image_manifest_digest": "sha256:3947b034200ad4c31a876671d7e2c5d1cb3c3c86613edccebe493dc2219f88a1",
+    "name": "docker.io/readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r4"
   }
 }
