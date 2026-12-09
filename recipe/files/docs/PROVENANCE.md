@@ -1,4 +1,4 @@
-# Provenance — RabbitMQ (`4.4.1-CE-ubuntu24.04-r4`)
+# Provenance — RabbitMQ (`4.4.1-CE-ubuntu24.04-r5`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-erlang`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796332971` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796775777` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r4` — index digest `sha256:3fc2e30864b261026f41d2e2d035ef61ad115a38ab99bd1a948bc7bbc41cd884` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:3947b034200ad4c31a876671d7e2c5d1cb3c3c86613edccebe493dc2219f88a1` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r5` — index digest `sha256:e31ed25b35e8d165d87a3adcf991de2fdf7e77ae25b60a102fde926b10440e54` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:613a908b9eb7ee5146441f8bbf5a3cd3a30fdda0ead250a67e31ea5d4d50d253` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r4`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/rabbitmq:4.4.1-CE-ubuntu24.04-r5`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-rabbitmq-4.4.1-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-rabbitmq-4.4.1-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/rabbitmq/trail/4.4.1-CE-ubuntu24.04-r4.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-rabbitmq-4.4.1-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-rabbitmq-4.4.1-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/rabbitmq/trail/4.4.1-CE-ubuntu24.04-r5.
 

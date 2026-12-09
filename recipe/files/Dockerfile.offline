@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 COPY vendored/otp-src/ /tmp/otp-src/
-ARG SOURCE_DATE_EPOCH=1796332971
+ARG SOURCE_DATE_EPOCH=1796775777
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 # Erlang/OTP 28.5.0.8 from source into /usr/local, linked against this base's OpenSSL/ncurses/zlib.
 RUN : "${SOURCE_DATE_EPOCH:?the OTP build needs SOURCE_DATE_EPOCH}" && \
@@ -39,7 +39,7 @@ COPY vendored/rabbitmq-src/ .
 # `git ls-files`). The vendor stage rm'd .git (a nested repo can't be committed into the kit tree).
 # Re-create a THROWAWAY local git here so those calls succeed — git init/add/commit are pure-local,
 # no network, so --network=none holds. Fixes the Error-123 `touch: invalid date format` from an empty git log.
-ARG SOURCE_DATE_EPOCH=1796332971
+ARG SOURCE_DATE_EPOCH=1796775777
 RUN git config --global --add safe.directory '*' && git init -q && git add -A -f && \
     GIT_AUTHOR_DATE="@${SOURCE_DATE_EPOCH} +0000" GIT_COMMITTER_DATE="@${SOURCE_DATE_EPOCH} +0000" \
     git -c user.email=build@readystack.dev -c user.name=readystack commit -q -m dist
@@ -70,11 +70,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332971
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796775777
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796332971
+ARG SOURCE_DATE_EPOCH=1796775777
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'rabbitmq:x:999:999::/var/lib/rabbitmq:/bin/sh\n' >> /rootfs/etc/passwd && printf 'rabbitmq:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/var/lib/rabbitmq /rootfs/etc/rabbitmq /rootfs/etc/rabbitmq/conf.d /rootfs/var/log/rabbitmq && chown -R 999:999 /rootfs/var/lib/rabbitmq /rootfs/etc/rabbitmq /rootfs/etc/rabbitmq/conf.d /rootfs/var/log/rabbitmq
@@ -99,11 +99,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796332971
+ARG SOURCE_DATE_EPOCH=1796775777
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RABBITMQ_HOME=/opt/rabbitmq RABBITMQ_DATA_DIR=/var/lib/rabbitmq HOME=/var/lib/rabbitmq PATH=/opt/rabbitmq/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RABBITMQ_ENABLED_PLUGINS_FILE=/etc/rabbitmq/enabled_plugins RABBITMQ_LOGS=- LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
 LABEL org.opencontainers.image.title="RabbitMQ"
-LABEL org.opencontainers.image.version="4.4.1-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="4.4.1-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.licenses="MPL-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/rabbitmq"
 LABEL org.opencontainers.image.description="RabbitMQ open-source AMQP 0-9-1 / AMQP 1.0 message broker (single-node CE, non-root, management + Prometheus enabled)"
